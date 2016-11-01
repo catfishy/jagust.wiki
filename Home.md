@@ -6,6 +6,6 @@ Documentation sections:
 
 - Setting up cluster environment
 - BACS preprocessing pipeline
-- [ADNI (+ ADNI DOD) CSV aggregation/update pipeline]()
+- [ADNI (+ ADNI DOD) CSV aggregation/update pipeline](ADNI processing pipeline)
 - PVC calculation pipeline
 - Nonparametric Sparse Factor Analysis (NSFA) code
