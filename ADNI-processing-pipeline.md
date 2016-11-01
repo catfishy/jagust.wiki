@@ -20,7 +20,7 @@ ADNI DEP AV45: ```/home/jagust/adni/dep_adni_av45```
 
 ADNI DEP AV1451: ```/home/jagust/adni/dep_adni_av1451```
 
-Each project folder is setup in an identical directory structure. Each contains the following folders for timepoint-specific analyses (PET coregistrations to the closest MRI):
+Each project folder is setup in an identical directory structure. Each contains the following folders for timepoint-specific analyses ("TP", PET coregistrations to the closest MRI):
 
 ```
 freesurfer_BL
@@ -33,7 +33,7 @@ snorm_BL
 snorm_Scan2
 snorm_Scan3
 ```
-And the following for non-timepoint specific analyses (PET coregistrations to the baseline MRI):
+And the following for non-timepoint specific analyses ("nonTP", PET coregistrations to the baseline MRI):
 ```
 freesurfer_nontp
 rcorg_nontp_BL
@@ -43,6 +43,22 @@ snorm_nontp_BL
 snorm_nontp_Scan2
 snorm_nontp_Scan3
 ```
+The freesurfer* folders contain freesurfer output (there is a meta.csv file within each subject folder which specifies the MRIs that were used as input). To avoid duplicate work, non-timepoint-specific Freesurfer output is softlinked from the timepoint-specific output whenever possible. The rcorg* folders contain MRI-coregistered PET scans, and the snorm* folders contain spatially normalized PET scans.
+
+Below are the steps to re-run the pipeline. Following these steps will refresh output for all combinations of ADNI/DOD, AV45/AV1451, TP/nonTP.
+
+0a) Download new scans and organize into cluster scan repository
+0b) Refresh subject list
+1) Run TP freesurfer
+2) Run TP coregistrations
+3) Run NonTP freesurfer
+4) Run NonTP coregistrations
+5) Extract regional values
+6) Aggregate results
+7) *OPTIONAL* Run SPM segment 
+8) *OPTIONAL* Add aparc with spm segment output regions)
+
+
 
 
 
