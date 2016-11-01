@@ -2,3 +2,18 @@
 
 Add the following lines to your ~/.bash_profile:
 
+`export LBL_CODEPATH=/home/jagust/ahorng/scripts/lbl_preprocessing`
+`export PYTHONPATH=${PYTHONPATH}:${LBL_CODEPATH}`
+`export FREESURFER_HOME=/usr/local/freesurfer_x86_64-5.3.0`
+`export SUBJECTS_DIR=/home/jagust/adni/adni_av45/freesurfer/`
+`source $FREESURFER_HOME/SetUpFreeSurfer.sh`
+`export ALL_TP="BL Scan2 Scan3 Scan4 Scan5"`
+`export JAVA_HOME=/usr/lib/jvm/java/`
+`export RSTUDIO_WHICH_R=/usr/bin/R`
+`alias R="/usr/bin/R"`
+`alias Rscript="/usr/bin/Rscript"`
+
+Then run
+
+`source ~/.bashrc
+
