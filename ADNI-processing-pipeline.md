@@ -20,7 +20,7 @@ ADNI DEP AV45: ```/home/jagust/adni/dep_adni_av45```
 
 ADNI DEP AV1451: ```/home/jagust/adni/dep_adni_av1451```
 
-Each project folder is setup in an identical directory structure. Each contains the following folders for timepoint-specific analyses ("TP", PET coregistrations to the closest MRI):
+Each project folder is setup in an identical directory structure. Each contain the following folders for timepoint-specific analyses ("TP", PET coregistrations to the closest MRI):
 
 ```
 freesurfer_BL
