@@ -53,9 +53,9 @@ Below are the steps to re-run the pipeline. Following these steps will refresh o
 
 Before running the pipeline, download any new MRI and PET scans, and organize them into the appropriate subject folder & scan repository. To do this, download scans from LONI, then call 
 ```python /home/jagust/ahorng/scripts/organize_data_andy.py -t <adni/dod/dep>```
-The input to the -t is one of "adni", "dod", or "dep", depending on the source of the scans you want to organize. After calling the script, select the location of the downloaded *.xml files and subject folders, and the script will move them to the correct location. 
+The input to the -t flag is one of "adni", "dod", or "dep", depending on the source of the scans you want to organize. After calling the script, select the location of the downloaded *.xml files and subject folders, and the script will move them to the correct location. 
 
-The main entry points for calling the pipeline are a series a shell scripts in `/home/jagust/ahorng/scripts/qsub_scripts/`. You should run each sequentially, and wait until all the sge jobs have cleared from each step (using qstat) before running the next step. The scripts are listed below:
+The main entry points for calling the pipeline are a series of shell scripts in `/home/jagust/ahorng/scripts/qsub_scripts/`. You should run each sequentially, and wait until all the sge jobs have cleared from each step (looking at qstat) before running the next step. The scripts are listed below:
 ```
 0) Step0_refresh_subjects.sh : Refresh subject list
 1) Step1_TP_freesurfer.sh : Run TP freesurfer
@@ -67,8 +67,7 @@ The main entry points for calling the pipeline are a series a shell scripts in `
 7) *OPTIONAL* Step7_spm_segment.sh : Run SPM segment on FS results
 8) *OPTIONAL* Step8_postprocess.sh : Add aparc with spm segment output regions (for use in PVC)
 ```
-
-
+A lot of the python code underlying these scripts is located in `/home/jagust/ahorng/scripts/adni/autorecon_adni.py`. The qsub scripts are located in `/home/jagust/ahorng/scripts/qsub_scripts/`. The matlab code is located in `/home/jagust/ahorng/matlab/`
 
 
 
