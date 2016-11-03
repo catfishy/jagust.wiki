@@ -1,6 +1,6 @@
 Welcome to the Jagust code wiki!
 
-Maintained by Andy Horng from June 2015 to November 2016
+Maintained by Andy Horng from June 2015 through November 2016
 
 Documentation sections:
 
