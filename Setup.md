@@ -1,7 +1,7 @@
 # Setting up cluster environment variables
 
+### Set up bash environment
 Add the following lines to your ~/.bash_profile:
-
 ```
 export LBL_CODEPATH=/home/jagust/ahorng/scripts/lbl_preprocessing
 export PYTHONPATH=${PYTHONPATH}:${LBL_CODEPATH}
@@ -19,8 +19,12 @@ export RSTUDIO_WHICH_R=/usr/bin/R
 alias R="/usr/bin/R"
 alias Rscript="/usr/bin/Rscript"
 ```
-
 Then run
-
 ```source ~/.bashrc```
 
+### Set up MATLAB paths
+Add this line:
+```
+addpath(genpath('/home/jagust/ahorng/matlab'))
+```
+to your ~/matlab/startup.m file
