@@ -6,7 +6,9 @@ The ADNI pipeline consists of two parts:
 
 ## PET Processing
 
-Processing the PET scans happens entirely on the cluster, heavily relying on SGE. There is one project folder for each PET tracer x ADNI dataset, located at:
+### Directory setup
+
+Processing the PET scans happens on the cluster, heavily relying on SGE. There is one project folder for each PET tracer x ADNI dataset, located at:
 
 ADNI AV45: ```/home/jagust/adni/adni_av45```
 
@@ -45,7 +47,7 @@ snorm_nontp_Scan3
 ```
 The freesurfer* folders contain freesurfer output (there is a meta.csv file within each subject folder which specifies the MRIs that were used as input). To avoid duplicate work, non-timepoint-specific Freesurfer output is softlinked from the timepoint-specific output whenever possible. The rcorg* folders contain MRI-coregistered PET scans, and the snorm* folders contain spatially normalized PET scans.
 
-Below are the steps to re-run the pipeline. Following these steps will refresh output for all combinations of ADNI/DOD, AV45/AV1451, TP/nonTP.
+Below are the steps to re-run the pipeline. Following these steps will refresh output for all combinations of ADNI/DOD, AV45/AV1451, TP/nonTP. Currently, the results are hard-wired to appear in `/home/jagust/ahorng/volumetric` and `/home/jagust/ahorng/preprocess_output/<run-date>`. That can be changed by changing the `OUTPUT_FOLDER` variable in `/home/jagust/ahorng/scripts/extract_aparc_aseg_stats.py`, and 
 
 0a) Download new scans and organize into cluster scan repository
 0b) Refresh subject list
