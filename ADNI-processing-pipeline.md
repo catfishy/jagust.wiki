@@ -47,18 +47,26 @@ snorm_nontp_Scan3
 ```
 The freesurfer* folders contain freesurfer output (there is a meta.csv file within each subject folder which specifies the MRIs that were used as input). To avoid duplicate work, non-timepoint-specific Freesurfer output is softlinked from the timepoint-specific output whenever possible. The rcorg* folders contain MRI-coregistered PET scans, and the snorm* folders contain spatially normalized PET scans.
 
-Below are the steps to re-run the pipeline. Following these steps will refresh output for all combinations of ADNI/DOD, AV45/AV1451, TP/nonTP. Currently, the results are hard-wired to appear in `/home/jagust/ahorng/volumetric` and `/home/jagust/ahorng/preprocess_output/<run-date>`. That can be changed by changing the `OUTPUT_FOLDER` variable in `/home/jagust/ahorng/scripts/extract_aparc_aseg_stats.py`, and 
+Below are the steps to re-run the pipeline. Following these steps will refresh output for all combinations of ADNI/DOD, AV45/AV1451, TP/nonTP. Currently, the results are hard-wired to appear in `/home/jagust/ahorng/volumetric` and `/home/jagust/ahorng/preprocess_output/<run-date>`. That can be changed by changing the `OUTPUT_FOLDER` variable in `/home/jagust/ahorng/scripts/extract_aparc_aseg_stats.py`, and the `PREPROC_OUTPUT` and `TEMP_FOLDER` bash environment variables.
 
-0a) Download new scans and organize into cluster scan repository
-0b) Refresh subject list
-1) Run TP freesurfer
-2) Run TP coregistrations
-3) Run NonTP freesurfer
-4) Run NonTP coregistrations
-5) Extract regional values
-6) Aggregate results
-7) *OPTIONAL* Run SPM segment 
-8) *OPTIONAL* Add aparc with spm segment output regions)
+### Code structure
+
+Before running the pipeline, download any new MRI and PET scans, and organize them into the appropriate subject folder & scan repository. To do this, download scans from LONI, then call 
+```python /home/jagust/ahorng/scripts/organize_data_andy.py -t <adni/dod/dep>```
+The input to the -t is one of "adni", "dod", or "dep", depending on the source of the scans you want to organize. After calling the script, select the location of the downloaded *.xml files and subject folders, and the script will move them to the correct location. 
+
+The main entry points for calling the pipeline are a series a shell scripts in `/home/jagust/ahorng/scripts/qsub_scripts/`. You should run each sequentially, and wait until all the sge jobs have cleared from each step (using qstat) before running the next step. The scripts are listed below:
+```
+0) Step0_refresh_subjects.sh : Refresh subject list
+1) Step1_TP_freesurfer.sh : Run TP freesurfer
+2) Step2_TP_coregister.sh : Run TP coregistrations
+3) Step3_NonTP_freesurfer.sh : Softlink TP FS results if possible, and run NonTP freesurfer
+4) Step4_NonTP_coregister.sh : Remove unecessary FS result folders, Run NonTP coregistrations
+5) Step5_whitemask_extract.sh : Create white matter mask, calculate volumetric stats, extract regional PET values
+6) Step6_aggregate_results.sh : Aggregate results
+7) *OPTIONAL* Step7_spm_segment.sh : Run SPM segment on FS results
+8) *OPTIONAL* Step8_postprocess.sh : Add aparc with spm segment output regions (for use in PVC)
+```
 
 
 
