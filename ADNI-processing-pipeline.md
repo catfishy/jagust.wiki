@@ -81,6 +81,8 @@ Copy volumetric results from the cluster, which should be located at /home/jagus
 
 Copy processing stream results from the cluster from /home/jagust/ahorng/preprocess_output/<latest_run_date> to local folder /output/preprocess_output/<latest_run_date>
 
+Git commit to make sure new files don't disappear!
+
 ### Creating new LONI uploads
 
 The script to do this is at `/python/aggregate_scan_means.py`. To update the script for a new run, you have to go into the main section of the script (under `if __name__ == '__main__':`) and make sure the file paths are pointing to the newest files. Specifically:
