@@ -15,6 +15,6 @@ SGE_Rousset_adni_av1451.m
 ```
 The SGE* functions called by SGE via a Python wrapper (python wrapping code and qsub scripts are located at `/home/jagust/ahorng/scripts/pvc_sge`).
 
-To create input for SGE, run `python /home/jagust/ahorng/scripts/pvc_sge/create_pvc_sge_input.py`. 
+To create input for SGE, run `python /home/jagust/ahorng/scripts/pvc_sge/create_pvc_sge_input.py -t ['adni_av1451', 'adni_av45', 'dod_av45', 'dod_av1451']`. 
 
 /home/jagust/ahorng/matlab/pvc/Rousset/groupings/
