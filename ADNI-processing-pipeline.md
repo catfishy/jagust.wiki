@@ -92,5 +92,9 @@ If you get a `No Date` error, then the registry and AV45META/TAUMETA files need 
 
 ### Creating new GIANT merged dataset
 
+These scripts merge a ton of ADNI csv datasets together into one giant dataset:
+* ADNI: `/python/master_parser.py`
+* DOD: `/python/master_parser_dod.py`
+Make sure to run them from within the `python` folder. Each script contains a lot of *syncing* functions, which are called in a specific order. Each *syncing* function calls an *import* function (which are all defined in `/python/utils.py`, which reads the corresponding CSV file and creates a parsed DataFrame for consumption. Then, the *syncing* function reads the DataFrame and merges the appropriate data into the giant CSV. All the input filepaths are defined in the main section at the bottom.
 
-
+To create a new giant dataset, update the ```rundate``` variable to the newest run date (in mm-dd-yyyy form). Successfully running these scripts should create a new dataset in the root project directory.
