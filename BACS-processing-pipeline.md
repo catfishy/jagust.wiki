@@ -1,0 +1,1 @@
+This codebase provides a varied of functions encompassing the standard processing pipeline for BACS MRI, AV1451 PET, AV45 PET, FDG PET, and Raclopride PET.
