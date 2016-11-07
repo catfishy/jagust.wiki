@@ -8,3 +8,4 @@ Documentation sections:
 - [BACS preprocessing pipeline](BACS processing pipeline)
 - [ADNI (+ ADNI DOD) CSV aggregation/update pipeline](ADNI processing pipeline)
 - [ADNI PVC calculation pipeline](ADNI PVC)
+- [ADNI spatial/intensity normalization](ADNI spatial and intensity normalization)
