@@ -27,8 +27,8 @@ The scripts for refreshing PVC output in `/home/jagust/ahorng/scripts/pvc_sge`, 
 
 * ADNI AV45:  `qsub_adni_av45.sh`
 * ADNI AV1451: `qsub_adni_av1451.sh`
-*ADNI DOD AV45: `qsub_dod_av45.sh`
-*ADNI DOD AV1451: `qsub_dod_av1451.sh`
+* ADNI DOD AV45: `qsub_dod_av45.sh`
+* ADNI DOD AV1451: `qsub_dod_av1451.sh`
 
 
 
