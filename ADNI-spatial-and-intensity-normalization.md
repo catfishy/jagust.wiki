@@ -1,0 +1,1 @@
+This page describes the scripts for spatially normalizing PET scans to MNI 1mm space, then intensity normalizing by a reference region mask.
