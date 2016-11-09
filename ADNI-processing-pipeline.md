@@ -55,7 +55,7 @@ Before running the pipeline, download any new MRI and PET scans, and organize th
 ```python /home/jagust/ahorng/scripts/organize_data_andy.py -t <adni/dod/dep>```
 The input to the -t flag is one of "adni", "dod", or "dep", depending on the source of the scans you want to organize. After calling the script, select the folder containing the downloaded *.xml files and subject folders, and the script will move them to the correct location. 
 
-The main entry points for calling the pipeline are a series of shell scripts in `/home/jagust/ahorng/scripts/qsub_scripts/`. You should run each sequentially, and wait until all the sge jobs have cleared from each step (looking at qstat) before running the next step. The scripts are listed below:
+The main entry points for calling the pipeline are a series of shell scripts in `/home/jagust/ahorng/scripts/adni_preprocessing/`. You should run each sequentially, and wait until all the sge jobs have cleared from each step (looking at qstat) before running the next step. The scripts are listed below:
 ```
 0) Step0_refresh_subjects.sh : Refresh subject list
 1) Step1_TP_freesurfer.sh : Run TP freesurfer
