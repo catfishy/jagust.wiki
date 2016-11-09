@@ -4,14 +4,14 @@ The BACS processing pipeline code runs the BACS PET scans (of various tracers) t
 
 The code is currently located at `/home/jagust/ahorng/scripts/lbl_preprocessing`. The code looks up its own location via the LBL_CODEPATH environment variable, so make sure that is set to the current location, and appended the the PYTHONPATH. Below are explanations of each python file:
 
-* `file_utils.py`: 
-* `mri_utils.py`: 
-* `pet_utils.py`:
-* `freesurfer.py`:
-* `pib.py`:
-* `fdg.py`:
-* `av1451.py`:
-* `rac.py`: 
+* `file_utils.py`: subject logging, FS output validating, arda-public syncing, tgz unzipping, other file manipulation functions
+* `mri_utils.py`: converting to nifti, running segment, coregistration, reslice
+* `pet_utils.py`: finding frames, calculating DVR, converting to nifti, summing/averaging frames, realigning, coregistering, getting ROI means
+* `freesurfer.py`: running freesurfer and coregistering outputs to baseline outputs.
+* `pib.py`: PIB pipeline logic
+* `fdg.py`: FDG pipeline logic
+* `av1451.py`: AV1451 pipeline logic
+* `rac.py`:  Raclopride pipeline logic
 
 The `matlab` folder contains the MATLAB functions which are called through python. 
 
