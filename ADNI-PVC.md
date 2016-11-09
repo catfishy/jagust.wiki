@@ -37,7 +37,17 @@ The scripts determine which new PVC jobs need to be run, then runs + saves resul
 
 ### Aggregating results
 
+PVC results from a run can be aggregated into one dataset with the script `/home/jagust/ahorng/matlab/pvc/Rousset/parse_results.py`. It takes the following input parameters:
 
+* `-f`: the run output folder, e.g. `home/jagust/ahorng/matlab/pvc/Rousset/adni_av1451_output`
+* `-g`: the grouping name, e.g. `tauskullregions`
+
+If successfully completed, the script will generate a new dataset named <grouping name>.csv inside the output folder. Don't forget to copy new results locally into this code base for use in generating aggregate datasets! Within this repository, the pvc data reside in (relative to project root location):
+
+* `pvc/pvc_adni_av1451`
+* `pvc/pvc_adni_av45`
+* `pvc/pvc_dod_av1451`
+* `pvc/pvc_dod_av45`
 
 
 
