@@ -1,7 +1,7 @@
 # Setting up cluster environment variables
 
 ### Set up bash environment
-Add the following lines to your ~/.bash_profile:
+Add the following lines to your ~/.bashrc:
 ```
 export LBL_CODEPATH=/home/jagust/ahorng/scripts/lbl_preprocessing
 export PYTHONPATH=${PYTHONPATH}:${LBL_CODEPATH}
