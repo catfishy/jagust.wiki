@@ -8,6 +8,7 @@ export PYTHONPATH=${PYTHONPATH}:${LBL_CODEPATH}
 
 export ALL_TP="BL Scan2 Scan3 Scan4 Scan5"
 export PREPROC_OUTPUT="/home/jagust/ahorng/preprocess_output"
+export VOLUME_OUTPUT="/home/jagust/ahorng/volumetric"
 export TEMP_FOLDER="/home/jagust/ahorng/temp"
 
 export EMAIL=andyhorng@berkeley.edu
