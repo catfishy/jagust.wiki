@@ -30,9 +30,8 @@ The scripts for refreshing PVC output are in `/home/jagust/ahorng/scripts/pvc_sg
 * ADNI DOD AV45: `qsub_dod_av45.sh`
 * ADNI DOD AV1451: `qsub_dod_av1451.sh`
 
-The scripts determine which new PVC jobs need to be run, then runs + saves results into the appropriate subfolder of `/home/jagust/ahorng/matlab/pvc/Rousset`. Each qsub script sets a few environment variables, which downstream scripts read to determine PVC job parameters. None should be changed, except the following two:
+The scripts determine which new PVC jobs need to be run, then runs + saves results into the appropriate subfolder of `/home/jagust/ahorng/matlab/pvc/Rousset`. Each qsub script sets a few environment variables, which downstream scripts read to determine PVC job parameters. None should be changed, except the following:
 
-* EMAIL=andyhorng@berkeley.edu (set to email of user)
 * GROUPING='tauskullregions' (set to the "grouping name" to run)
 
 ### Aggregating results
